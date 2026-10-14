@@ -1,0 +1,21 @@
+Package: mousebarn
+Type: Package
+Title: Download data from University of Zurich's Mousebarn database
+Version: 0.0.1
+Authors@R: c(
+    person(
+      "Alexander", "Baker",
+      email = "bakerisnt@gmail.com",
+      role = c("aut", "cre")
+    )
+  )
+Description: Package to download data from the University of Zurich's
+    Mousebarn database using the Mousebarn REST API.
+License: The "Apache License" version 2.0
+Encoding: UTF-8
+LazyData: true
+Depends: R (>= 4.2.0), httr2, jsonlite, httpuv, scriptloc, wrapr, lubridate
+Suggests: 
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3
+Config/roxygen2/version: 8.1.1.9000
