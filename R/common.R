@@ -144,6 +144,7 @@ make_common_args <- function(
 parse_date_columns <- function(df, date_column_names) {
   for (field in date_column_names) {
     r <- lapply(df[field], str_to_date)
+    print(r)
     df[[field]] <- r[[field]]
   }
   df

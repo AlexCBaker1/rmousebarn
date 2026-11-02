@@ -25,7 +25,7 @@ a data frame with the following columns
     \item sex1: sex of mouse 1, blank, XX or XY
     \item sex2: sex of mouse 2, blank, XX or XY
     \item stay1_id ID of mouse 1's stay in the box
-    \item stay2_id ID of mouse 2's stay in the box#'   
+    \item stay2_id ID of mouse 2's stay in the box#'
  }
 }
 \description{

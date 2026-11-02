@@ -9,11 +9,11 @@
 Package to download data from the University of Zurich's Mousebarn database using the Mousebarn REST API.
 }
 \author{
-\strong{Maintainer}: Alexander Baker \email{bakerisnt@gmail.com}
+\strong{Maintainer}: Alexander Baker \email{alexcbaker0@gmail.com}
 
 Authors:
 \itemize{
-  \item Alexander Baker \email{bakerisnt@gmail.com}
+  \item Alexander Baker \email{alexcbaker0@gmail.com}
 }
 
 }

@@ -34,7 +34,7 @@
 #'     \item stay1_id ID of mouse 1's stay in the box
 #'     \item stay2_id ID of mouse 2's stay in the box#'   
 #'  }
-#'
+#'@export
 get_meetings <- function(
   apikey,
   from_date,
@@ -83,10 +83,10 @@ get_meetings <- function(
 #'     \item sex1: sex of mouse 1, blank, XX or XY
 #'     \item sex2: sex of mouse 2, blank, XX or XY
 #'     \item stay1_id ID of mouse 1's stay in the box
-#'     \item stay2_id ID of mouse 2's stay in the box#'   
+#'     \item stay2_id ID of mouse 2's stay in the box#'
 #'  }
 #' @seealso [mousebarn::get_meetings]
-#'
+#'@export
 get_meeting <- function(
   apikey,
   meetingid,
@@ -99,4 +99,5 @@ get_meeting <- function(
     "/v1/meeting/", meetingid, sep = ""
   )
   apicall_as_df(apikey, url, base_url)
+  parse_date_columns(df, c("overlap_start_time", "overlap_end_time"))
 }

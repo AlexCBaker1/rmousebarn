@@ -12,19 +12,20 @@ get_meetings(
   base_url = default_base_url,
   transponder = NA,
   box = NA,
+  date_range_on = NA,
   transponder_list_for = NA
 )
 }
 \arguments{
-\item{apikey}{your personal API key for accessing the database}
+\item{apikey}{Your personal API key for accessing the database}
 
 \item{from_date}{the first date to return meetings for (inclusive), format
 yyyy-mm-dd as a string}
 
-\item{to_date}{the last date to return meetings for (inclusive), format
+\item{to_date}{The last date to return meetings for (inclusive), format
 yyyy-mm-dd as a string}
 
-\item{base_url}{the base URL of the mousebarn server to connect to.
+\item{base_url}{The base URL of the mousebarn server to connect to.
 You can leave this blank to connect to UZH's mousebarn}
 
 \item{transponder}{A transponder (eg 00-08-2e-a3-ac) or a vector 
@@ -32,13 +33,16 @@ of transponders.  Default NA}
 
 \item{box}{A box (eg 40) or a vector of boxes.  Default NA}
 
+\item{date_range_on}{What the date filter applies to, either "entry" or
+"exit".  Default "entry"}
+
 \item{transponder_list_for}{If value is "either" and transponders is given, 
 return meetings where either mouse is in the 
 list. If value is "both", return values where 
 both mice are in the list. Default "either"}
 }
 \value{
-a data frame with the following columns
+A data frame with the following columns
   \enumerate{
     \item id: Unique identifier for the meeting
     \item overlap_start_time: Date and time both mice started to be in the box, in Zurich time
