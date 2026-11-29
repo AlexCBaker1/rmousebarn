@@ -98,6 +98,6 @@ get_meeting <- function(
   url <- paste(
     "/v1/meeting/", meetingid, sep = ""
   )
-  apicall_as_df(apikey, url, base_url)
+  df <- apicall_as_df(apikey, url, base_url)
   parse_date_columns(df, c("overlap_start_time", "overlap_end_time"))
 }

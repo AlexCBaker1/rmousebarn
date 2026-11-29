@@ -82,7 +82,8 @@ make_common_args <- function(
   box = NA,
   unique = NA,
   date_range_on = NA,
-  transponder_list_for = NA) {
+  transponder_list_for = NA,
+  filter_partners = NA) {
 
   wrapr::stop_if_dot_args(substitute(list(...)), "make_common_args")
 

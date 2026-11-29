@@ -83,6 +83,6 @@ get_event <- function(
   url <- paste(
     "/v1/event/", eventid, sep = ""
   )
-  apicall_as_df(apikey, url, base_url)
+  df <-apicall_as_df(apikey, url, base_url)
   parse_date_columns(df, c("event_time"))
 }

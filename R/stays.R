@@ -88,6 +88,6 @@ get_stay <- function(
   url <- paste(
     "/v1/stay/", stay_id, sep = ""
   )
-  apicall_as_df(apikey, url, base_url)
+  df <- apicall_as_df(apikey, url, base_url)
   parse_date_columns(df, c("entry_time", "exit_time"))  
 }
