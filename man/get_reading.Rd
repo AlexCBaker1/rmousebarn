@@ -4,7 +4,7 @@
 \alias{get_reading}
 \title{Fetches a single reading}
 \usage{
-get_reading(apikey, id, ..., base_url = default_base_url)
+get_reading(apikey, reading_id, ..., base_url = default_base_url)
 }
 \arguments{
 \item{apikey}{your personal API key for accessing the database}

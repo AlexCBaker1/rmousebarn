@@ -12,7 +12,10 @@ get_stays(
   base_url = default_base_url,
   transponder = NA,
   box = NA,
-  date_range_on = NA
+  date_range_on = NA,
+  order_by = "entry_time",
+  skip = NA,
+  take = NA
 )
 }
 \arguments{
@@ -34,17 +37,32 @@ of transponders.  Default NA}
 
 \item{date_range_on}{What the date filter applies to, either "entry" or
 "exit".  Default "entry"}
+
+\item{order_by}{What to sort results by. entry_time, exit_time, 
+box,entry_time, box,exit_time or transponder,entry_time 
+or transponder,exit_time. A - in front, eg box,-entry_time 
+orders by that parameter in reverse}
+
+\item{skip}{if given, skip this number of rows from the start.  Can be
+used together with take}
+
+\item{take}{if given, only return this number of rows.  Can eb used 
+together with skip.}
 }
 \value{
 A data frame with the following columns
   \enumerate{
-    \item stay1_id: Unique identifier for the stay
-    \item overlap_start_time: Date and time the mouse started to be in the box, in Zurich time
-    \item overlap_end_time: Date and time of the mouse ceased to be in the box, in Zurich time
+    \item id: Unique identifier for the stay
+    \item entry_time: Date and time the mouse started to be in the box, in Zurich time
+    \item exit_time: Date and time of the mouse ceased to be in the box, in Zurich time
+    \item entry_time: unique identifier for the entry event
+    \item exit_time: unique identifier for the exit event
     \item time_in_secs: Number of seconds the mouse was in the box
-    \item transponder1: the hex string for the transponder for first mouse
+    \item transponder: the hex string for the transponder for the mouse
     \item box: the box number that generated the reading
-    \item sex: sex of the mouse, blank, XX or XY#'
+    \item sex: sex of the mouse, blank, XX or XY
+    \item implicit: TRUE if the stay was inferred from other events, FALSE if it was directly observed
+
  }
 }
 \description{

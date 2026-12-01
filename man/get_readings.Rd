@@ -11,7 +11,11 @@ get_readings(
   ...,
   base_url = default_base_url,
   transponder = NA,
-  box = NA
+  box = NA,
+  unique = FALSE,
+  order_by = "event_time",
+  skip = NA,
+  take = NA
 )
 }
 \arguments{
@@ -30,6 +34,18 @@ You can leave this blank to connect to UZH's mousebarn}
 of transponders.  Default NA}
 
 \item{box}{A box (eg 40) or a vector of boxes.  Default NA}
+
+\item{unique}{If true, skips duplicate rows (same transponder, box and
+antenna within 4 seconds)}
+
+\item{order_by}{What to sort results by. either event_time,box or
+event_time. Default event_time}
+
+\item{skip}{if given, skip this number of rows from the start.  Can be
+used together with take}
+
+\item{take}{if given, only return this number of rows.  Can eb used 
+together with skip.}
 }
 \value{
 A data frame with the following columns

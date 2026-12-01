@@ -58,6 +58,8 @@ pages within R.
 * get_stay
 * get_meetings
 * get_meeting
+* get_mouseactivity
+* get_boxactivity
 
 Contributing
 ------------

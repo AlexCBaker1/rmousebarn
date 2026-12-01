@@ -15,14 +15,14 @@ yyyy-mm-dd as a string}
 \value{
 a data frame with the following columns
   \enumerate{
-    \item id: Unique identifier for the meeting
-    \item overlap_start_time: Date and time both mice started to be in the box, in Zurich time
-    \item overlap_end_time: Date and time of both mice ceased to be in the box, in Zurich time
-    \item time_in_secs: Number of seconds both mice were in the box
-    \item transponder: the hex string for the transponder for first mouse
+    \item id: Unique identifier for the event
+    \item event_time: Date and time of the event, in Zurich time
+    \item event_type: either "entry" or "exit"
+    \item transponder: the hex string for the transponder for the mouse
     \item box: the box number that generated the reading
+    \item reading_id: Unique identifier for the reading
     \item sex: sex of mouse, blank, XX or XY
-    \item stay_id ID of mouse's stay in the box#'
+    \item implicit: TRUE if the event was inferred from other events, FALSE if it was directly observed
  }
 }
 \description{

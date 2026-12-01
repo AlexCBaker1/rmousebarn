@@ -2,7 +2,7 @@ library("httr2")
 library("jsonlite")
 library(lubridate)
 
-default_base_url <- "https://mousebarn.mattbaker.ch/api"
+default_base_url <- "https://ieu-clom.bioc.uzh.ch/api"
 
 #' Call a URL on the mousebarn API and return the result as a dataframe
 #'

@@ -11,7 +11,10 @@ get_events(
   ...,
   base_url = default_base_url,
   transponder = NA,
-  box = NA
+  box = NA,
+  order_by = "event_time",
+  skip = NA,
+  take = NA
 )
 }
 \arguments{
@@ -30,18 +33,27 @@ You can leave this blank to connect to UZH's mousebarn}
 of transponders.  Default NA}
 
 \item{box}{A box (eg 40) or a vector of boxes.  Default NA}
+
+\item{order_by}{What to sort results by. either event_time,box or
+event_time. Default event_time}
+
+\item{skip}{if given, skip this number of rows from the start.  Can be
+used together with take}
+
+\item{take}{if given, only return this number of rows.  Can eb used 
+together with skip.}
 }
 \value{
 A data frame with the following columns
   \enumerate{
-    \item id: Unique identifier for the meeting
-    \item overlap_start_time: Date and time both mice started to be in the box, in Zurich time
-    \item overlap_end_time: Date and time of both mice ceased to be in the box, in Zurich time
-    \item time_in_secs: Number of seconds both mice were in the box
-    \item transponder: the hex string for the transponder for first mouse
-    \item box: the box number that generated the reading
+    \item id: Unique identifier for the event
+    \item event_time: Date and time of the event, in Zurich time
+    \item event_type: either "entry" or "exit"
+    \item transponder: the hex string for the transponder for the mouse
+    \item box: the box number that generated the event
     \item sex: sex of mouse, blank, XX or XY
-    \item stay_id ID of mouse's stay in the box#'
+    \item reading_id: Unique identifier for the reading
+    \item implicit: TRUE if the event was inferred from other events, FALSE if it was directly observed
  }
 }
 \description{

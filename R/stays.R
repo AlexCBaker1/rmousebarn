@@ -92,6 +92,7 @@ get_stays <- function(
 #'     \item sex1: sex of the mouse, blank, XX or XY#'  
 #'  }
 #' @seealso [mousebarn::get_stays]
+#' @export
 #'
 get_stay <- function(
   apikey,

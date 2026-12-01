@@ -10,7 +10,11 @@ make_common_args(
   box = NA,
   unique = NA,
   date_range_on = NA,
-  transponder_list_for = NA
+  order_by = NA,
+  skip = NA,
+  take = NA,
+  transponder_list_for = NA,
+  filter_partners = NA
 )
 }
 \arguments{
@@ -24,7 +28,19 @@ endpoints).  TRUE, FALSE or NA}
 
 \item{date_range_on}{for some endpoints, this can be passed as entry or exit.}
 
+\item{order_by}{What to sort results by. either event_time,box or
+event_time. Default event_time}
+
+\item{skip}{if given, skip this number of rows from the start.  Can be
+used together with take}
+
+\item{take}{if given, only return this number of rows.  Can eb used 
+together with skip.}
+
 \item{transponder_list_for}{for meetings, either NA, both or either.}
+
+\item{filter_partners}{boolean for mouseactivity. If TRUE, also filter 
+partner mice.}
 }
 \value{
 a string

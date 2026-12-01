@@ -13,7 +13,10 @@ get_meetings(
   transponder = NA,
   box = NA,
   date_range_on = NA,
-  transponder_list_for = NA
+  transponder_list_for = NA,
+  order_by = "overlap_start_time",
+  skip = NA,
+  take = NA
 )
 }
 \arguments{
@@ -40,6 +43,17 @@ of transponders.  Default NA}
 return meetings where either mouse is in the 
 list. If value is "both", return values where 
 both mice are in the list. Default "either"}
+
+\item{order_by}{What to sort results by. either Either overlap_start_time 
+or overlap_end_time or box,overlap_start_time or 
+box,overlap_end_time or transponder,overlap_start_time 
+or transponder,overlap_end_time. A - in front, eg box,-event_time orders in reverse. Default overlap_start_time}
+
+\item{skip}{if given, skip this number of rows from the start.  Can be
+used together with take}
+
+\item{take}{if given, only return this number of rows.  Can eb used 
+together with skip.}
 }
 \value{
 A data frame with the following columns
