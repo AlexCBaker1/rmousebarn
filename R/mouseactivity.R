@@ -9,20 +9,21 @@
 #'        yyyy-mm-dd as a string
 #' @param to_date The last date to return meetings for (inclusive), format
 #'        yyyy-mm-dd as a string
-#' @param date_range_on What the date filter applies to, either "entry" or
-#'                      "exit".  Default "entry"
-#' @param transponder_list_for If value is "either" and transponders is given, 
-#'                             return meetings where either mouse is in the 
-#'                             list. If value is "both", return values where 
-#'                             both mice are in the list. Default "either"
+#' @param filter_partners If TRUE, also filter partner mice (the mice that a  
+#'                        given mouse encountered in a box) by the transponder 
+#'                        list).  Default FALSE
 #' @param box A box (eg 40) or a vector of boxes.  Default NA
+#' @param skip if given, skip this number of rows from the start.  Can be
+#'             used together with take
+#' @param take if given, only return this number of rows.  Can eb used 
+#'             together with skip.
 #' @param base_url The base URL of the mousebarn server to connect to.
 #'                 You can leave this blank to connect to UZH's mousebarn
 #' @returns A data frame with the following columns
 #'   \enumerate{
-#'     \item X[box]: appended prefix specifiyng the box for the column
 #'     \item id: Unique identifier for the event type
 #'     \item transponder: the hex string for the transponder for the mouse
+#'     \item event_type: entry, exit, partner entry, partner exit
 #'     \item event_time: Date and time of the event, in Zurich time
 #'     \item box: the box number that generated the event
 #'     \item time_in_secs: time mouse stayed in a box in seconds
@@ -39,7 +40,11 @@ get_mouseactivity <- function(
   ...,
   base_url = default_base_url,
   transponder = NA,
-  box = NA) {
+  box = NA,
+  filter_partners = NA,
+  skip = NA,
+  take = NA
+  ) {
 
   wrapr::stop_if_dot_args(substitute(list(...)), "get_mouseactivity")
 
@@ -47,11 +52,17 @@ get_mouseactivity <- function(
     "/v1/mouseactivity/", from_date, "/", to_date, sep = ""
   )
   args = make_common_args(
-    transponder = transponder,
-    box = box)
+                          transponder = transponder,
+                          box = box,
+                          filter_partners = filter_partners,
+                          skip = skip,
+                          take = take
+    )
+  url <- paste(url, "?flat=t", sep = "")
   if (length(args) > 0) {
-    url <- paste(url, "?", sep = "")
+    url <- paste(url, "&", sep = "")
   }
   url <- paste(url, args, sep = "")
   df <- apicall_as_df(apikey, url, base_url)
+  parse_date_columns(df, c("event_time"))
 }

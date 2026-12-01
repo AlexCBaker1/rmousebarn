@@ -42,20 +42,48 @@ apicall_as_df <- function(apikey, url, base_url = default_base_url) {
 make_req <- function(req_url, apikey) {
   req <- request(req_url)
   resp <- req |>
-    req_headers(Authorization = paste("ApiKey", apikey)) |>
+    req_headers(
+      Authorization = paste("ApiKey", apikey),
+      `Accept-Encoding` = "gzip, deflate"
+    ) |>
     req_error(is_error = \(resp) FALSE) |>
     req_perform()
   error <- "Unknown error"
   if (resp |> resp_status() != 200) {
-    json <- resp |> resp_body_json()
-    if (exists("error_description", where = json)) {
+    json <- tryCatch({
+      j <- fromJSON(resp_body_text(resp))
+      # Some server errors are double-encoded (a JSON string containing JSON)
+      if (is.character(j) && length(j) == 1) j <- fromJSON(j)
+      j
+    }, error = \(e) NULL)
+    if (is.list(json) && exists("error_description", where = json)) {
       error <- json$error_description
     } else if (resp |> resp_status() == 401) {
       error <- "Access Denied"
     }
     stop(paste(resp |> resp_status()), " ", error)
   }
-  s <- resp |> resp_body_string()
+  resp_body_text(resp)
+}
+
+#' Returns an httr2 response body as a string, decompressing it if gzipped
+#'
+#' @description
+#' Responses sent with a Content-Encoding: gzip header are already
+#' decompressed by curl.  This also handles bodies that are themselves gzip
+#' data (e.g. Content-Type application/gzip with no Content-Encoding),
+#' detected by the gzip magic bytes 1f 8b.
+#'
+#' @param resp An httr2 response
+#' @returns A UTF-8 string
+#'
+resp_body_text <- function(resp) {
+  body <- resp_body_raw(resp)
+  if (length(body) >= 2 && body[1] == as.raw(0x1f) && body[2] == as.raw(0x8b)) {
+    body <- memDecompress(body, type = "gzip")
+  }
+  s <- rawToChar(body)
+  Encoding(s) <- "UTF-8"
   s
 }
 
@@ -74,6 +102,14 @@ make_req <- function(req_url, apikey) {
 #'               endpoints).  TRUE, FALSE or NA
 #' @param date_range_on for some endpoints, this can be passed as entry or exit.
 #' @param transponder_list_for for meetings, either NA, both or either.
+#' @param skip if given, skip this number of rows from the start.  Can be
+#'             used together with take
+#' @param take if given, only return this number of rows.  Can eb used 
+#'             together with skip.
+#' @param order_by What to sort results by. either event_time,box or
+#'                 event_time. Default event_time
+#' @param filter_partners boolean for mouseactivity. If TRUE, also filter 
+#'                        partner mice.
 #' @returns a string
 #'
 make_common_args <- function(
@@ -82,12 +118,36 @@ make_common_args <- function(
   box = NA,
   unique = NA,
   date_range_on = NA,
+  order_by = NA,
+  skip = NA,
+  take = NA,
   transponder_list_for = NA,
   filter_partners = NA) {
 
   wrapr::stop_if_dot_args(substitute(list(...)), "make_common_args")
 
   args <- vector()
+  if (!all(is.na(order_by))) {
+    order_by_str <-
+      URLencode(
+                paste(order_by, collapse = ","),
+                reserved = TRUE)
+    args[length(args)+1] <- paste("order_by", order_by_str, sep="=")
+  }
+  if (!all(is.na(skip))) {
+    skip_str <-
+      URLencode(
+                as.character(skip),
+                reserved = TRUE)
+    args[length(args)+1] <- paste("skip", skip_str, sep="=")
+  }
+  if (!all(is.na(take))) {
+    take_str <-
+      URLencode(
+                as.character(take),
+                reserved = TRUE)
+    args[length(args)+1] <- paste("take", take_str, sep="=")
+  }
   if (!all(is.na(transponder))) {
     transponders_str <-
       URLencode(
@@ -107,6 +167,13 @@ make_common_args <- function(
       args[length(args)+1] <- "unique=t"
     } else {
       args[length(args)+1] <- "unique=f"
+    }
+  }
+  if (!is.na(filter_partners)) {
+    if (filter_partners == TRUE) {
+      args[length(args)+1] <- "filter_partners=t"
+    } else {
+      args[length(args)+1] <- "filter_partners=f"
     }
   }
   if (!is.na(date_range_on)) {
@@ -145,7 +212,6 @@ make_common_args <- function(
 parse_date_columns <- function(df, date_column_names) {
   for (field in date_column_names) {
     r <- lapply(df[field], str_to_date)
-    print(r)
     df[[field]] <- r[[field]]
   }
   df
@@ -166,3 +232,101 @@ str_to_date <- function(date_str) {
   time+milliseconds(millis)
 }
 
+#' Stream a json-lines response from the mousebarn API into a dataframe
+#'
+#' @description
+#' Calls the mousebarn API given in the URL and reads the response body as
+#' json-lines (one JSON object per line), without first buffering the whole
+#' body in memory as a single string.  Lines are read and parsed in batches
+#' of `batch_size`, and the batches are combined into one dataframe at the
+#' end.  Rows that are missing fields get NA for those columns.
+#'
+#' If the HTTP status is not 200, an error is raised with the status code
+#' followed by the error message (the error_description field of the JSON),
+#' as in [make_req].
+#'
+#' @param apikey The user's API key to access the mousebarn API
+#' @param url The url to call, relative to the base url, starting with a /
+#' @param base_url The base url, defaults to the mousebarn server.
+#' @param batch_size Number of lines to read and parse at a time.
+#' @param progress If TRUE, print a running count of rows read.
+#' @returns A dataframe with one row per json line
+#' @export
+#'
+apicall_jsonl_as_df <- function(
+  apikey,
+  url,
+  base_url = default_base_url,
+  batch_size = 10000,
+  progress = FALSE) {
+  if (substr(base_url, nchar(base_url), nchar(base_url)) == "/") {
+    base_url <- substr(base_url, 1, nchar(base_url) - 1)
+  }
+  req_url <- paste(base_url, url, sep = "")
+
+  resp <- request(req_url) |>
+    req_headers(Authorization = paste("ApiKey", apikey)) |>
+    req_error(is_error = \(resp) FALSE) |>
+    req_perform_connection()
+  on.exit(close(resp), add = TRUE)
+
+  status <- resp_status(resp)
+  if (status != 200) {
+    if (status == 404) {
+      error <- paste0("URL ", req_url, " not found")
+    } else {
+      error <- "Unknown error"
+    }
+    json <- tryCatch({
+      j <- fromJSON(resp_body_text(resp))
+      # Some server errors are double-encoded (a JSON string containing JSON)
+      if (is.character(j) && length(j) == 1) j <- fromJSON(j)
+      j
+    }, error = \(e) NULL)
+    if (is.list(json) && exists("error_description", where = json)) {
+      error <- json$error_description
+    } else if (status == 401) {
+      error <- "Access Denied"
+    }
+    stop(paste(status, error))
+  }
+
+  # A non-API path (e.g. base_url missing "/api") is served by the web
+  # frontend, which returns an HTML page with status 200.
+  content_type <- resp_content_type(resp)
+  if (!is.na(content_type) && grepl("html", content_type, fixed = TRUE)) {
+    if (status == 404) {
+      error <- paste0("URL ", req_url, " not found")
+    } else {
+      error <- "Unknown error at the server."
+    }
+    stop(status, error)
+  }
+
+  batches <- list()
+  n_rows <- 0
+  while (!resp_stream_is_complete(resp)) {
+    lines <- resp_stream_lines(resp, lines = batch_size)
+    lines <- lines[nzchar(trimws(lines))]
+    if (length(lines) == 0) {
+      next
+    }
+    # Parse the whole batch at once by wrapping the lines in a JSON array;
+    # this is much faster than parsing line by line.
+    batch <- fromJSON(paste0("[", paste(lines, collapse = ","), "]"))
+    batches[[length(batches) + 1]] <- as.data.frame(batch)
+    n_rows <- n_rows + length(lines)
+    if (progress) {
+      message("\rRead ", n_rows, " rows", appendLF = FALSE)
+    }
+  }
+  if (progress) {
+    message("")
+  }
+
+  if (length(batches) == 0) {
+    return(data.frame())
+  }
+  # rbind_pages fills columns missing from some batches with NA
+  rbind_pages(batches)
+}

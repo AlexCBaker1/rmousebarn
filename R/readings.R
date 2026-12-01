@@ -12,6 +12,14 @@
 #' @param transponder A transponder (eg 00-08-2e-a3-ac) or a vector 
 #'                    of transponders.  Default NA
 #' @param box A box (eg 40) or a vector of boxes.  Default NA
+#' @param skip if given, skip this number of rows from the start.  Can be
+#'             used together with take
+#' @param take if given, only return this number of rows.  Can eb used 
+#'             together with skip.
+#' @param order_by What to sort results by. either event_time,box or
+#'                 event_time. Default event_time
+#' @param unique If true, skips duplicate rows (same transponder, box and
+#'               antenna within 4 seconds)
 #' @param base_url The base URL of the mousebarn server to connect to.
 #'                 You can leave this blank to connect to UZH's mousebarn
 #' @returns A data frame with the following columns
@@ -31,15 +39,26 @@ get_readings <- function(
   ...,
   base_url = default_base_url,
   transponder = NA,
-  box = NA) {
+  box = NA,
+  unique = FALSE,
+  order_by = "event_time",
+  skip = NA,
+  take = NA
+  ) {
 
   wrapr::stop_if_dot_args(substitute(list(...)), "get_readings")
+
   url <- paste(
     "/v1/readings/", from_date, "/", to_date, sep = ""
   )
   args = make_common_args(
-    transponder = transponder,
-    box = box)
+                          transponder = transponder,
+                          box = box,
+                          unique = unique,
+                          order_by = order_by,
+                          skip = skip,
+                          take = take
+                          )
   if (length(args) > 0) {
     url <- paste(url, "?", sep = "")
   }

@@ -18,6 +18,14 @@
 #'                             list. If value is "both", return values where 
 #'                             both mice are in the list. Default "either"
 #' @param box A box (eg 40) or a vector of boxes.  Default NA
+#' @param skip if given, skip this number of rows from the start.  Can be
+#'             used together with take
+#' @param take if given, only return this number of rows.  Can eb used 
+#'             together with skip.
+#' @param order_by What to sort results by. either Either overlap_start_time 
+#'                 or overlap_end_time or box,overlap_start_time or 
+#'                 box,overlap_end_time or transponder,overlap_start_time 
+#'                 or transponder,overlap_end_time. A - in front, eg box,-event_time orders in reverse. Default overlap_start_time
 #' @param base_url The base URL of the mousebarn server to connect to.
 #'                 You can leave this blank to connect to UZH's mousebarn
 #' @returns A data frame with the following columns
@@ -44,7 +52,11 @@ get_meetings <- function(
   transponder = NA,
   box = NA,
   date_range_on = NA,
-  transponder_list_for = NA) {
+  transponder_list_for = NA,
+  order_by = "overlap_start_time",
+  skip = NA,
+  take = NA
+  ) {
 
   wrapr::stop_if_dot_args(substitute(list(...)), "get_meetings")
 
@@ -52,9 +64,13 @@ get_meetings <- function(
     "/v1/meetings/", from_date, "/", to_date, sep = ""
   )
   args = make_common_args(
-    transponder = transponder, 
-    box = box,
-    transponder_list_for = transponder_list_for)
+                          transponder = transponder, 
+                          box = box,
+                          transponder_list_for = transponder_list_for,
+                          order_by = order_by,
+                          skip = skip,
+                          take = take
+                        )
   if (length(args) > 0) {
     url <- paste(url, "?", sep = "")
   }
