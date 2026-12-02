@@ -31,7 +31,7 @@ library(mousebarn)
 apikey <- "<My API key for the database>"
 
 # obtain all meetings between mice from 27 to 28 Feb 2025 inclusive
-meetings = get_meetings(apikey, "2025-02-27", "2025-02-28")
+meetings <- get_meetings(apikey, "2025-02-27", "2025-02-28")
 ```
 
 Filtering
@@ -41,7 +41,7 @@ Fetches can be filtered by box number and/or transponder, for example
 
 ```r
 # only return meetings that occurred in boxes 40 or 44
-meetings = get_meetings(apikey, "2025-02-27", "2025-02-28", box = c(40,44))
+meetings <- get_meetings(apikey, "2025-02-27", "2025-02-28", box = c(40,44))
 ```
 
 List of Fuctions
