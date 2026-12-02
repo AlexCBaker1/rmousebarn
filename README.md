@@ -61,6 +61,15 @@ pages within R.
 * get_mouseactivity
 * get_boxactivity
 
+Getting Help
+------------
+
+You can use R's `help()` to get help on any of the above functions, eg
+
+```r
+help(get_meetings)
+```
+
 Contributing
 ------------
 
