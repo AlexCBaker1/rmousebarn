@@ -11,6 +11,11 @@ get_meeting(apikey, meetingid, ..., base_url = default_base_url)
 
 \item{meetingid}{the first date to return meetings for (inclusive), format
 yyyy-mm-dd as a string}
+
+\item{...}{arguments after this one are optional}
+
+\item{base_url}{The base URL of the mousebarn server to connect to.
+You can leave this blank to connect to UZH's mousebarn}
 }
 \value{
 a data frame with the following columns

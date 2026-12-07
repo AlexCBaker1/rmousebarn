@@ -9,20 +9,25 @@ get_reading(apikey, reading_id, ..., base_url = default_base_url)
 \arguments{
 \item{apikey}{your personal API key for accessing the database}
 
-\item{id}{unique identifier for the reading}
+\item{reading_id}{unique identifier for the reading}
+
+\item{...}{arguments after this one are optional
+ \enumerate{
+   \item reading_id: Unique identifier for the reading
+   \item overlap_start_time: Date and time the mouse started to be in the box, in Zurich time
+   \item overlap_end_time: Date and time of the mouse ceased to be in the box, in Zurich time
+   \item time_in_secs: Number of seconds the mouse was in the box
+   \item transponder: the hex string for the transponder for the mouse
+   \item box: the box number that generated the reading
+   \item sex: sex of the mouse, blank, XX or XY
+   \item stay1_id ID of the mouse's stay in the box
+}}
+
+\item{base_url}{The base URL of the mousebarn server to connect to.
+You can leave this blank to connect to UZH's mousebarn}
 }
 \value{
 a data frame with the following columns
-  \enumerate{
-    \item id: Unique identifier for the reading
-    \item overlap_start_time: Date and time the mouse started to be in the box, in Zurich time
-    \item overlap_end_time: Date and time of the mouse ceased to be in the box, in Zurich time
-    \item time_in_secs: Number of seconds the mouse was in the box
-    \item transponder: the hex string for the transponder for the mouse
-    \item box: the box number that generated the reading
-    \item sex: sex of the mouse, blank, XX or XY
-    \item stay1_id ID of the mouse's stay in the box
- }
 }
 \description{
 Returns a single reading of a mouse in a nest box as a data frame

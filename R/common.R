@@ -18,6 +18,8 @@ default_base_url <- "https://ieu-clom.bioc.uzh.ch/api"
 #' @param base_url the base url, defaults to the mousebarn server.
 #' @returns a dataframe
 #'
+#' @import httpuv httr2 jsonlite lubridate scriptloc wrapr
+#'
 apicall_as_df <- function(apikey, url, base_url = default_base_url) {
   if (substr(base_url, nchar(base_url), nchar(base_url)) == "/") {
     base_url <- substr(base_url, 1, nchar(base_url) - 1)
@@ -73,6 +75,8 @@ make_req <- function(req_url, apikey) {
 #' decompressed by curl.  This also handles bodies that are themselves gzip
 #' data (e.g. Content-Type application/gzip with no Content-Encoding),
 #' detected by the gzip magic bytes 1f 8b.
+#' 
+#' 
 #'
 #' @param resp An httr2 response
 #' @returns A UTF-8 string
@@ -94,6 +98,8 @@ resp_body_text <- function(resp) {
 #' a string that can be appended to the URL with these, properly encoded.
 #' If the length of the string this returns is greater than 0, you will
 #' first want to append a ? to the URL
+#' 
+#' @importFrom utils URLencode
 #'
 #' @param transponder A transponder (eg 00-08-2e-a3-ac) or a vector 
 #'                    of transponders.  Default NA
@@ -110,6 +116,7 @@ resp_body_text <- function(resp) {
 #'                 event_time. Default event_time
 #' @param filter_partners boolean for mouseactivity. If TRUE, also filter 
 #'                        partner mice.
+#' @param ... arguments after this one are optional
 #' @returns a string
 #'
 make_common_args <- function(

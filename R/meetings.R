@@ -3,6 +3,8 @@
 #' @description
 #' Get meetings between two mice in a nest box between two given dates as a
 #' data frame.
+#' 
+#' @import httpuv httr2 jsonlite lubridate scriptloc wrapr
 #'
 #' @param apikey Your personal API key for accessing the database
 #' @param from_date the first date to return meetings for (inclusive), format
@@ -28,6 +30,7 @@
 #'                 or transponder,overlap_end_time. A - in front, eg box,-event_time orders in reverse. Default overlap_start_time
 #' @param base_url The base URL of the mousebarn server to connect to.
 #'                 You can leave this blank to connect to UZH's mousebarn
+#' @param ... arguments after this one are optional
 #' @returns A data frame with the following columns
 #'   \enumerate{
 #'     \item id: Unique identifier for the meeting
@@ -83,10 +86,15 @@ get_meetings <- function(
 #'
 #' @description
 #' Returns a single meetings between two mice in a nest box as a data frame
+#' 
+#' @import httpuv httr2 jsonlite lubridate scriptloc wrapr
 #'
 #' @param apikey your personal API key for accessing the database
 #' @param meetingid the first date to return meetings for (inclusive), format
 #'        yyyy-mm-dd as a string
+#' @param base_url The base URL of the mousebarn server to connect to.
+#'                 You can leave this blank to connect to UZH's mousebarn
+#' @param ... arguments after this one are optional
 #' @returns a data frame with the following columns
 #'   \enumerate{
 #'     \item id: Unique identifier for the meeting

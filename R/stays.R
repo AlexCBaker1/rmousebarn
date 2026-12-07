@@ -4,6 +4,8 @@
 #' Get stays of mice in a nest box between two given dates as a
 #' data frame.
 #'
+#' @import httpuv httr2 jsonlite lubridate scriptloc wrapr
+#'
 #' @param apikey Your personal API key for accessing the database
 #' @param from_date the first date to return meetings for (inclusive), format
 #'        yyyy-mm-dd as a string
@@ -24,6 +26,7 @@
 #'                 orders by that parameter in reverse
 #' @param base_url The base URL of the mousebarn server to connect to.
 #'                 You can leave this blank to connect to UZH's mousebarn
+#' @param ... arguments after this one are optional
 #' @returns A data frame with the following columns
 #'   \enumerate{
 #'     \item id: Unique identifier for the stay
@@ -77,10 +80,14 @@ get_stays <- function(
 #'
 #' @description
 #' Returns a single stay for a mouse in a nest box as a data frame
+#' 
+#' @import httpuv httr2 jsonlite lubridate scriptloc wrapr
 #'
 #' @param apikey your personal API key for accessing the database
-#' @param id the first date to return stays for (inclusive), format
-#'        yyyy-mm-dd as a string
+#' @param stay_id the ID of the stay to fetch
+#' @param base_url The base URL of the mousebarn server to connect to.
+#'                 You can leave this blank to connect to UZH's mousebarn
+#' @param ... arguments after this one are optional
 #' @returns a data frame with the following columns
 #'   \enumerate{
 #'     \item stay_id: Unique identifier for the stay

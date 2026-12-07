@@ -11,7 +11,7 @@ Authors@R: c(
   )
 Description: Package to download data from the University of Zurich's
     Mousebarn database using the Mousebarn REST API.
-License: The "Apache License" version 2.0
+License: Apache License (>= 2)
 Encoding: UTF-8
 LazyData: true
 Depends: R (>= 4.2.0), httr2, jsonlite, httpuv, scriptloc, wrapr, lubridate

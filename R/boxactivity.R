@@ -3,6 +3,8 @@
 #' @description
 #' Get events in a specified nest box between two given dates as a
 #' data frame.
+#' 
+#' @import httpuv httr2 jsonlite lubridate scriptloc wrapr
 #'
 #' @param apikey Your personal API key for accessing the database
 #' @param from_date the first date to return meetings for (inclusive), format
@@ -10,12 +12,15 @@
 #' @param to_date The last date to return meetings for (inclusive), format
 #'        yyyy-mm-dd as a string
 #' @param box A box (eg 40) or a vector of boxes.  Default NA
-##' @param skip if given, skip this number of rows from the start.  Can be
+#' @param transponder A transponder (eg "00-08-2e-a3-ac") or a vector
+#'             of transponders. Default NA
+#' @param skip if given, skip this number of rows from the start.  Can be
 #'             used together with take
-#' @param take if given, only return this number of rows.  Can eb used 
+#' @param take if given, only return this number of rows.  Can be used
 #'             together with skip.
 #' @param base_url The base URL of the mousebarn server to connect to.
 #'                 You can leave this blank to connect to UZH's mousebarn
+#' @param ... arguments after this one are optional
 #' @returns A data frame with the following columns
 #'   \enumerate{
 #'     \item id: Unique identifier for the event type
@@ -26,7 +31,7 @@
 #'     \item time_in_secs: time mouse stayed in a box in seconds
 #'     \item sex: sex of mouse, blank, XX or XY
 #'     \item event_length: length of an event in seconds
-#'     \item stay_id: ID of the mouse's stay in the box#'   
+#'     \item stay_id: ID of the mouse's stay in the box
 #'  }
 #'@export
 get_boxactivity <- function(

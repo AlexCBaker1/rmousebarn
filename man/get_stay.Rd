@@ -9,8 +9,12 @@ get_stay(apikey, stay_id, ..., base_url = default_base_url)
 \arguments{
 \item{apikey}{your personal API key for accessing the database}
 
-\item{id}{the first date to return stays for (inclusive), format
-yyyy-mm-dd as a string}
+\item{stay_id}{the ID of the stay to fetch}
+
+\item{...}{arguments after this one are optional}
+
+\item{base_url}{The base URL of the mousebarn server to connect to.
+You can leave this blank to connect to UZH's mousebarn}
 }
 \value{
 a data frame with the following columns

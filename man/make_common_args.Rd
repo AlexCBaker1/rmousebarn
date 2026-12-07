@@ -18,6 +18,8 @@ make_common_args(
 )
 }
 \arguments{
+\item{...}{arguments after this one are optional}
+
 \item{transponder}{A transponder (eg 00-08-2e-a3-ac) or a vector 
 of transponders.  Default NA}
 
