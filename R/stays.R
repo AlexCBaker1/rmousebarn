@@ -79,8 +79,9 @@ get_stays <- function(
 #' Returns a single stay for a mouse in a nest box as a data frame
 #'
 #' @param apikey your personal API key for accessing the database
-#' @param id the first date to return stays for (inclusive), format
-#'        yyyy-mm-dd as a string
+#' @param stay_id the ID of the stay to fetch
+#' @param base_url The base URL of the mousebarn server to connect to.
+#'                 You can leave this blank to connect to UZH's mousebarn
 #' @returns a data frame with the following columns
 #'   \enumerate{
 #'     \item stay_id: Unique identifier for the stay
