@@ -18,6 +18,7 @@
 #'             together with skip.
 #' @param base_url The base URL of the mousebarn server to connect to.
 #'                 You can leave this blank to connect to UZH's mousebarn
+#' @param ... arguments after this one are optional
 #' @returns A data frame with the following columns
 #'   \enumerate{
 #'     \item id: Unique identifier for the event type

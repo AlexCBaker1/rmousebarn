@@ -12,6 +12,8 @@
 #' @param filter_partners If TRUE, also filter partner mice (the mice that a  
 #'                        given mouse encountered in a box) by the transponder 
 #'                        list).  Default FALSE
+#' @param transponder A transponder (eg 00-08-2e-a3-ac) or a vector
+#'                    of transponders.  Default NA
 #' @param box A box (eg 40) or a vector of boxes.  Default NA
 #' @param skip if given, skip this number of rows from the start.  Can be
 #'             used together with take
@@ -19,6 +21,7 @@
 #'             together with skip.
 #' @param base_url The base URL of the mousebarn server to connect to.
 #'                 You can leave this blank to connect to UZH's mousebarn
+#' @param ... arguments after this one are optional
 #' @returns A data frame with the following columns
 #'   \enumerate{
 #'     \item id: Unique identifier for the event type
@@ -27,10 +30,11 @@
 #'     \item event_time: Date and time of the event, in Zurich time
 #'     \item box: the box number that generated the event
 #'     \item time_in_secs: time mouse stayed in a box in seconds
-#'     \item num_partners_after_event: number of partners in the box after the event
+#'     \item num_partners_after_event: number of partners
+#'           in the box after the event
 #'     \item sex: sex of mouse, blank, XX or XY
 #'     \item event_length: length of an event in seconds
-#'     \item stay_id: ID of the mouse's stay in the box#'   
+#'     \item stay_id: ID of the mouse's stay in the box#'
 #'  }
 #'@export
 get_mouseactivity <- function(

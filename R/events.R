@@ -20,6 +20,7 @@
 #'                 event_time. Default event_time
 #' @param base_url The base URL of the mousebarn server to connect to.
 #'                 You can leave this blank to connect to UZH's mousebarn
+#' @param ... arguments after this one are optional
 #' @returns A data frame with the following columns
 #'   \enumerate{
 #'     \item id: Unique identifier for the event
@@ -73,10 +74,9 @@ get_events <- function(
 #' @param apikey your personal API key for accessing the database
 #' @param eventid the first date to return events for (inclusive), format
 #'        yyyy-mm-dd as a string
-#' @param transponder A transponder (eg "00-08-2e-a3-ac") or a vector
-#'                    of transponders. Default NA
 #' @param base_url The base URL of the mousebarn server to connect to.
 #'                 You can leave this blank to connect to UZH's mousebarn
+#' @param ... arguments after this one are optional
 #' @returns a data frame with the following columns
 #'   \enumerate{
 #'     \item id: Unique identifier for the event

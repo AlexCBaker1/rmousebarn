@@ -24,6 +24,7 @@
 #'                 orders by that parameter in reverse
 #' @param base_url The base URL of the mousebarn server to connect to.
 #'                 You can leave this blank to connect to UZH's mousebarn
+#' @param ... arguments after this one are optional
 #' @returns A data frame with the following columns
 #'   \enumerate{
 #'     \item id: Unique identifier for the stay
@@ -82,6 +83,7 @@ get_stays <- function(
 #' @param stay_id the ID of the stay to fetch
 #' @param base_url The base URL of the mousebarn server to connect to.
 #'                 You can leave this blank to connect to UZH's mousebarn
+#' @param ... arguments after this one are optional
 #' @returns a data frame with the following columns
 #'   \enumerate{
 #'     \item stay_id: Unique identifier for the stay

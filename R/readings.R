@@ -73,10 +73,13 @@ get_readings <- function(
 #' Returns a single reading of a mouse in a nest box as a data frame
 #'
 #' @param apikey your personal API key for accessing the database
-#' @param id unique identifier for the reading
+#' @param reading_id unique identifier for the reading
+#' @param base_url The base URL of the mousebarn server to connect to.
+#'                 You can leave this blank to connect to UZH's mousebarn
+#' @param ... arguments after this one are optional
 #' @returns a data frame with the following columns
 #'   \enumerate{
-#'     \item id: Unique identifier for the reading
+#'     \item reading_id: Unique identifier for the reading
 #'     \item overlap_start_time: Date and time the mouse started to be in the box, in Zurich time
 #'     \item overlap_end_time: Date and time of the mouse ceased to be in the box, in Zurich time
 #'     \item time_in_secs: Number of seconds the mouse was in the box
