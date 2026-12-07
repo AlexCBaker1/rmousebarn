@@ -28,6 +28,8 @@ yyyy-mm-dd as a string}
 \item{to_date}{The last date to return meetings for (inclusive), format
 yyyy-mm-dd as a string}
 
+\item{...}{arguments after this one are optional}
+
 \item{base_url}{The base URL of the mousebarn server to connect to.
 You can leave this blank to connect to UZH's mousebarn}
 

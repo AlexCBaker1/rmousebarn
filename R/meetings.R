@@ -3,6 +3,8 @@
 #' @description
 #' Get meetings between two mice in a nest box between two given dates as a
 #' data frame.
+#' 
+#' @import httpuv httr2 jsonlite lubridate scriptloc wrapr
 #'
 #' @param apikey Your personal API key for accessing the database
 #' @param from_date the first date to return meetings for (inclusive), format
@@ -84,6 +86,8 @@ get_meetings <- function(
 #'
 #' @description
 #' Returns a single meetings between two mice in a nest box as a data frame
+#' 
+#' @import httpuv httr2 jsonlite lubridate scriptloc wrapr
 #'
 #' @param apikey your personal API key for accessing the database
 #' @param meetingid the first date to return meetings for (inclusive), format

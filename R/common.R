@@ -18,6 +18,8 @@ default_base_url <- "https://ieu-clom.bioc.uzh.ch/api"
 #' @param base_url the base url, defaults to the mousebarn server.
 #' @returns a dataframe
 #'
+#' @import httpuv httr2 jsonlite lubridate scriptloc wrapr
+#'
 apicall_as_df <- function(apikey, url, base_url = default_base_url) {
   if (substr(base_url, nchar(base_url), nchar(base_url)) == "/") {
     base_url <- substr(base_url, 1, nchar(base_url) - 1)

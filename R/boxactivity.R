@@ -3,6 +3,8 @@
 #' @description
 #' Get events in a specified nest box between two given dates as a
 #' data frame.
+#' 
+#' @import httpuv httr2 jsonlite lubridate scriptloc wrapr
 #'
 #' @param apikey Your personal API key for accessing the database
 #' @param from_date the first date to return meetings for (inclusive), format

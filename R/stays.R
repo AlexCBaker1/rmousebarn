@@ -4,6 +4,8 @@
 #' Get stays of mice in a nest box between two given dates as a
 #' data frame.
 #'
+#' @import httpuv httr2 jsonlite lubridate scriptloc wrapr
+#'
 #' @param apikey Your personal API key for accessing the database
 #' @param from_date the first date to return meetings for (inclusive), format
 #'        yyyy-mm-dd as a string
@@ -78,6 +80,8 @@ get_stays <- function(
 #'
 #' @description
 #' Returns a single stay for a mouse in a nest box as a data frame
+#' 
+#' @import httpuv httr2 jsonlite lubridate scriptloc wrapr
 #'
 #' @param apikey your personal API key for accessing the database
 #' @param stay_id the ID of the stay to fetch

@@ -4,6 +4,8 @@
 #' Get entries and exits of mice to and from a nest box between two given dates as a
 #' data frame.
 #'
+#' @import httpuv httr2 jsonlite lubridate scriptloc wrapr 
+#'
 #' @param apikey Your personal API key for accessing the database
 #' @param from_date the first date to return events for (inclusive), format
 #'        yyyy-mm-dd as a string
@@ -70,6 +72,8 @@ get_events <- function(
 #'
 #' @description
 #' Returns a single entry and exit of a mouse to and from a nest box as a data frame
+#' 
+#' @import httpuv httr2 jsonlite lubridate scriptloc wrapr
 #'
 #' @param apikey your personal API key for accessing the database
 #' @param eventid the first date to return events for (inclusive), format

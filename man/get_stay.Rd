@@ -11,6 +11,8 @@ get_stay(apikey, stay_id, ..., base_url = default_base_url)
 
 \item{stay_id}{the ID of the stay to fetch}
 
+\item{...}{arguments after this one are optional}
+
 \item{base_url}{The base URL of the mousebarn server to connect to.
 You can leave this blank to connect to UZH's mousebarn}
 }

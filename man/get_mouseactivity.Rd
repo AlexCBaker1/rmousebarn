@@ -26,8 +26,13 @@ yyyy-mm-dd as a string}
 \item{to_date}{The last date to return meetings for (inclusive), format
 yyyy-mm-dd as a string}
 
+\item{...}{arguments after this one are optional}
+
 \item{base_url}{The base URL of the mousebarn server to connect to.
 You can leave this blank to connect to UZH's mousebarn}
+
+\item{transponder}{A transponder (eg 00-08-2e-a3-ac) or a vector
+of transponders.  Default NA}
 
 \item{box}{A box (eg 40) or a vector of boxes.  Default NA}
 
@@ -50,10 +55,11 @@ A data frame with the following columns
     \item event_time: Date and time of the event, in Zurich time
     \item box: the box number that generated the event
     \item time_in_secs: time mouse stayed in a box in seconds
-    \item num_partners_after_event: number of partners in the box after the event
+    \item num_partners_after_event: number of partners
+          in the box after the event
     \item sex: sex of mouse, blank, XX or XY
     \item event_length: length of an event in seconds
-    \item stay_id: ID of the mouse's stay in the box#'   
+    \item stay_id: ID of the mouse's stay in the box#'
  }
 }
 \description{

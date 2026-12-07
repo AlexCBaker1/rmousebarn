@@ -4,6 +4,8 @@
 #' Get readings for a mouse signalling a nest box between two given dates as a
 #' data frame.
 #'
+#' @import httpuv httr2 jsonlite lubridate scriptloc wrapr 
+#'
 #' @param apikey Your personal API key for accessing the database
 #' @param from_date the first date to return readings for (inclusive), format
 #'        yyyy-mm-dd as a string
@@ -22,6 +24,7 @@
 #'               antenna within 4 seconds)
 #' @param base_url The base URL of the mousebarn server to connect to.
 #'                 You can leave this blank to connect to UZH's mousebarn
+#' @param ... arguments after this one are optional
 #' @returns A data frame with the following columns
 #'   \enumerate{
 #'     \item id: Unique identifier for the reading
@@ -78,6 +81,7 @@ get_readings <- function(
 #'                 You can leave this blank to connect to UZH's mousebarn
 #' @param ... arguments after this one are optional
 #' @returns a data frame with the following columns
+#' @param ... arguments after this one are optional
 #'   \enumerate{
 #'     \item reading_id: Unique identifier for the reading
 #'     \item overlap_start_time: Date and time the mouse started to be in the box, in Zurich time

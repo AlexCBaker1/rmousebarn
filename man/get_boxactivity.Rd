@@ -25,6 +25,8 @@ yyyy-mm-dd as a string}
 \item{to_date}{The last date to return meetings for (inclusive), format
 yyyy-mm-dd as a string}
 
+\item{...}{arguments after this one are optional}
+
 \item{base_url}{The base URL of the mousebarn server to connect to.
 You can leave this blank to connect to UZH's mousebarn}
 
@@ -50,7 +52,7 @@ A data frame with the following columns
     \item time_in_secs: time mouse stayed in a box in seconds
     \item sex: sex of mouse, blank, XX or XY
     \item event_length: length of an event in seconds
-    \item stay_id: ID of the mouse's stay in the box#'   
+    \item stay_id: ID of the mouse's stay in the box
  }
 }
 \description{
