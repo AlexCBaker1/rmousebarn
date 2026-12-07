@@ -28,12 +28,15 @@ yyyy-mm-dd as a string}
 \item{base_url}{The base URL of the mousebarn server to connect to.
 You can leave this blank to connect to UZH's mousebarn}
 
+\item{transponder}{A transponder (eg "00-08-2e-a3-ac") or a vector
+of transponders. Default NA}
+
 \item{box}{A box (eg 40) or a vector of boxes.  Default NA}
 
 \item{skip}{if given, skip this number of rows from the start.  Can be
 used together with take}
 
-\item{take}{if given, only return this number of rows.  Can eb used 
+\item{take}{if given, only return this number of rows.  Can be used
 together with skip.}
 }
 \value{

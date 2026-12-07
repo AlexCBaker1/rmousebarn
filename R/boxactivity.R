@@ -28,7 +28,7 @@
 #'     \item time_in_secs: time mouse stayed in a box in seconds
 #'     \item sex: sex of mouse, blank, XX or XY
 #'     \item event_length: length of an event in seconds
-#'     \item stay_id: ID of the mouse's stay in the box#'   
+#'     \item stay_id: ID of the mouse's stay in the box
 #'  }
 #'@export
 get_boxactivity <- function(

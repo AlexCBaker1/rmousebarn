@@ -11,6 +11,12 @@ get_event(apikey, eventid, ..., base_url = default_base_url)
 
 \item{eventid}{the first date to return events for (inclusive), format
 yyyy-mm-dd as a string}
+
+\item{base_url}{The base URL of the mousebarn server to connect to.
+You can leave this blank to connect to UZH's mousebarn}
+
+\item{transponder}{A transponder (eg "00-08-2e-a3-ac") or a vector
+of transponders. Default NA}
 }
 \value{
 a data frame with the following columns
